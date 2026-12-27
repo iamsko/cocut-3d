@@ -1,0 +1,21 @@
+[package]
+name = "cocut-nodelab"
+description = "CoCut NodeLab — Procedural Visual Node Graph, Texture, PBR Material & Live WGSL Shader Workshop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cocut-mods = { workspace = true }
+egui = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,417 @@
+{
+  "presets": [
+    {
+      "id": "springSlideIn",
+      "name": "Spring Slide In",
+      "category": "Motion Graphics",
+      "direction": "in",
+      "tags": ["slide", "spring", "overshoot", "kinetic"],
+      "description": "Slides the layer in from any direction and settles with a lively spring overshoot.",
+      "params": {
+        "duration": { "default": 0.45, "min": 0.1, "max": 3.0, "description": "Duration in seconds" },
+        "distance": { "default": 180, "min": 10, "max": 1200, "description": "Slide travel in pixels" },
+        "direction": { "default": "left", "options": ["left", "right", "up", "down"], "description": "Travel direction" },
+        "springBounce": { "default": 0.55, "min": 0.0, "max": 1.0, "description": "Overshoot liveliness" }
+      },
+      "layer": {
+        "relative": true,
+        "ease": true,
+        "keys": {
+          "transform/position": [[0, ["=-dx * distance", "=-dy * distance", 0]], ["=duration", [0, 0, 0]]]
+        },
+        "drivers": {
+          "transform/position": [{ "kind": "spring", "frequency": 3.2, "damping": "=1 - springBounce * 0.78" }]
+        }
+      }
+    },
+    {
+      "id": "elasticPopIn",
+      "name": "Elastic Pop In",
+      "category": "Motion Graphics",
+      "direction": "in",
+      "tags": ["pop", "scale", "spring", "bounce"],
+      "description": "Pops a layer from zero scale with an elastic spring settle and quick fade.",
+      "params": {
+        "duration": { "default": 0.35, "min": 0.08, "max": 2.0, "description": "Pop duration in seconds" },
+        "springBounce": { "default": 0.65, "min": 0.0, "max": 1.0, "description": "Elastic overshoot" }
+      },
+      "layer": {
+        "relative": "scale",
+        "ease": true,
+        "keys": {
+          "transform/scale": [[0, [0, 0, 100]], ["=duration", [100, 100, 100]]],
+          "transform/opacity": [[0, 0], ["=duration * 0.45", 100]]
+        },
+        "drivers": {
+          "transform/scale": [{ "kind": "spring", "frequency": 3.8, "damping": "=1 - springBounce * 0.78" }]
+        }
+      }
+    },
+    {
+      "id": "whipZoomIn",
+      "name": "Whip Zoom In",
+      "category": "Motion Graphics",
+      "direction": "in",
+      "tags": ["zoom", "whip", "reel", "punch"],
+      "description": "Fast punch-in zoom from oversized scale into place with directional motion snap.",
+      "params": {
+        "duration": { "default": 0.3, "min": 0.08, "max": 2.0, "description": "Zoom duration in seconds" },
+        "startScale": { "default": 260, "min": 120, "max": 600, "description": "Starting scale percentage" }
+      },
+      "layer": {
+        "relative": "scale",
+        "ease": true,
+        "keys": {
+          "transform/scale": [[0, ["=startScale", "=startScale", 100]], ["=duration", [100, 100, 100]]],
+          "transform/opacity": [[0, 0], ["=duration * 0.35", 100]]
+        }
+      }
+    },
+    {
+      "id": "floorDropBounce",
+      "name": "Floor Drop Bounce",
+      "category": "Motion Graphics",
+      "direction": "in",
+      "tags": ["drop", "bounce", "physics", "gravity"],
+      "description": "Drops the layer from above and bounces crisply onto its resting position.",
+      "params": {
+        "duration": { "default": 0.4, "min": 0.1, "max": 2.5, "description": "Drop duration in seconds" },
+        "height": { "default": 280, "min": 20, "max": 1200, "description": "Drop height in pixels" },
+        "elasticity": { "default": 0.55, "min": 0.1, "max": 0.9, "description": "Bounce height retention" }
+      },
+      "layer": {
+        "relative": true,
+        "keys": {
+          "transform/position": [[0, [0, "=-height", 0]], ["=duration", [0, 0, 0]]]
+        },
+        "drivers": {
+          "transform/position": [{ "kind": "bounce", "elasticity": "=elasticity", "period": 0.32, "amount": 1.0 }]
+        }
+      }
+    },
+    {
+      "id": "swingInRot",
+      "name": "Pendulum Swing In",
+      "category": "Motion Graphics",
+      "direction": "in",
+      "tags": ["swing", "rotation", "pendulum", "hinge"],
+      "description": "Swings a card or title into place with damped pendulum oscillation.",
+      "params": {
+        "angle": { "default": 28, "min": 5, "max": 90, "description": "Initial swing angle in degrees" },
+        "decay": { "default": 1.8, "min": 0.2, "max": 6.0, "description": "Damping decay rate" }
+      },
+      "layer": {
+        "drivers": {
+          "transform/rotation": [{ "kind": "pendulum", "amplitude": "=angle", "frequency": 1.4, "decay": "=decay" }]
+        }
+      }
+    },
+    {
+      "id": "beatPulse",
+      "name": "Beat Pulse Pump",
+      "category": "Motion Graphics",
+      "tags": ["beat", "music", "bpm", "pump"],
+      "description": "Pulses scale rhythmically to a BPM tempo for music edits and reels.",
+      "params": {
+        "bpm": { "default": 128, "min": 60, "max": 220, "description": "Tempo in beats per minute" },
+        "amount": { "default": 0.12, "min": 0.02, "max": 0.5, "description": "Scale pulse boost" }
+      },
+      "layer": {
+        "drivers": {
+          "transform/scale": [{ "kind": "pump", "bpm": "=bpm", "amount": "=amount", "decay": 7.0 }]
+        }
+      }
+    },
+    {
+      "id": "handheldDrift",
+      "name": "Organic Handheld Drift",
+      "category": "Motion Graphics",
+      "tags": ["wiggle", "handheld", "organic", "float"],
+      "description": "Adds smooth organic camera-like float to position and subtle rotation.",
+      "params": {
+        "amplitude": { "default": 14, "min": 1, "max": 120, "description": "Position drift in pixels" },
+        "frequency": { "default": 0.8, "min": 0.1, "max": 8.0, "description": "Oscillations per second" }
+      },
+      "layer": {
+        "drivers": {
+          "transform/position": [{ "kind": "wiggle", "frequency": "=frequency", "amplitude": "=amplitude", "octaves": 2 }],
+          "transform/rotation": [{ "kind": "wiggle", "frequency": "=frequency * 0.7", "amplitude": "=amplitude * 0.08", "octaves": 1 }]
+        }
+      }
+    },
+    {
+      "id": "squashPopCard",
+      "name": "Squash & Stretch Pop",
+      "category": "Motion Graphics",
+      "direction": "in",
+      "tags": ["squash", "stretch", "spring", "cartoon"],
+      "description": "Launches the layer upward with velocity-driven squash and stretch plus spring settle.",
+      "params": {
+        "duration": { "default": 0.4, "min": 0.1, "max": 2.0, "description": "Launch duration" },
+        "distance": { "default": 200, "min": 20, "max": 1000, "description": "Upward travel in pixels" }
+      },
+      "layer": {
+        "relative": true,
+        "ease": true,
+        "keys": {
+          "transform/position": [[0, [0, "=distance", 0]], ["=duration", [0, 0, 0]]]
+        },
+        "drivers": {
+          "transform/position": [{ "kind": "overshoot" }],
+          "transform/scale": [{ "kind": "squashStretch", "amount": 0.35, "max": 0.45 }]
+        }
+      }
+    },
+    {
+      "id": "kineticRiseUp",
+      "name": "Kinetic Title Rise",
+      "category": "Kinetic Text",
+      "direction": "in",
+      "requires": "text",
+      "tags": ["text", "kinetic", "title", "rise"],
+      "description": "Reveals characters smoothly rising into place with fade-in.",
+      "params": {
+        "duration": { "default": 0.8, "min": 0.15, "max": 4.0, "description": "Reveal duration in seconds" },
+        "offsetY": { "default": 48, "min": 5, "max": 250, "description": "Vertical rise in pixels" }
+      },
+      "animators": [
+        {
+          "name": "Kinetic Rise",
+          "properties": { "position": [0, "=offsetY", 0], "opacity": 0 },
+          "selectors": [{ "kind": "range", "keys": { "start": [[0, 0], ["=duration", 100]] } }]
+        }
+      ]
+    },
+    {
+      "id": "kineticScalePop",
+      "name": "Kinetic Character Pop",
+      "category": "Kinetic Text",
+      "direction": "in",
+      "requires": "text",
+      "tags": ["text", "pop", "reel", "captions"],
+      "description": "Pops each character from zero scale sequentially for punchy social headlines.",
+      "params": {
+        "duration": { "default": 0.65, "min": 0.1, "max": 4.0, "description": "Pop sweep duration" }
+      },
+      "animators": [
+        {
+          "name": "Char Pop",
+          "properties": { "scale": [0, 0, 100], "opacity": 0 },
+          "selectors": [{ "kind": "range", "keys": { "start": [[0, 0], ["=duration", 100]] } }]
+        }
+      ]
+    },
+    {
+      "id": "cinematicTrackingExpand",
+      "name": "Cinematic Tracking Reveal",
+      "category": "Kinetic Text",
+      "direction": "in",
+      "requires": "text",
+      "tags": ["text", "cinematic", "trailer", "tracking"],
+      "description": "Slowly expands letter tracking and lifts blur into crisp trailer typography.",
+      "params": {
+        "duration": { "default": 1.6, "min": 0.3, "max": 6.0, "description": "Reveal duration in seconds" },
+        "tracking": { "default": 42, "min": 5, "max": 160, "description": "Starting extra tracking" }
+      },
+      "animators": [
+        {
+          "name": "Trailer Tracking",
+          "properties": { "tracking": "=tracking", "opacity": 0, "blur": [14, 14] },
+          "selectors": [{ "kind": "range", "keys": { "start": [[0, 0], ["=duration", 100]] } }]
+        }
+      ]
+    },
+    {
+      "id": "typewriterPro",
+      "name": "Typewriter Crisp",
+      "category": "Kinetic Text",
+      "direction": "in",
+      "requires": "text",
+      "tags": ["text", "typewriter", "terminal", "caption"],
+      "description": "Clean character-by-character typewriter reveal with adjustable duration.",
+      "params": {
+        "duration": { "default": 1.2, "min": 0.15, "max": 8.0, "description": "Typing duration in seconds" }
+      },
+      "animators": [
+        {
+          "name": "Typewriter",
+          "properties": { "opacity": 0 },
+          "selectors": [{ "kind": "range", "keys": { "start": [[0, 0], ["=duration", 100]] } }]
+        }
+      ]
+    },
+    {
+      "id": "cameraDollyPush",
+      "name": "3D Camera Dolly Push",
+      "category": "Camera",
+      "direction": "in",
+      "requires": "camera",
+      "tags": ["camera", "3d", "dolly", "parallax"],
+      "description": "Smooth cinematic forward push along the camera Z axis.",
+      "params": {
+        "duration": { "default": 2.0, "min": 0.2, "max": 10.0, "description": "Push duration in seconds" },
+        "depth": { "default": 320, "min": 20, "max": 2500, "description": "Forward Z travel in pixels" }
+      },
+      "layer": {
+        "relative": true,
+        "ease": true,
+        "keys": {
+          "transform/position": [[0, [0, 0, 0]], ["=duration", [0, 0, "=depth"]]]
+        }
+      }
+    },
+    {
+      "id": "cameraWhipPan",
+      "name": "3D Camera Whip Pan",
+      "category": "Camera",
+      "direction": "in",
+      "requires": "camera",
+      "tags": ["camera", "3d", "whip", "spring"],
+      "description": "Snappy horizontal camera whip pan with subtle overshoot settle.",
+      "params": {
+        "duration": { "default": 0.45, "min": 0.1, "max": 2.5, "description": "Whip duration in seconds" },
+        "distance": { "default": 600, "min": 50, "max": 3000, "description": "Lateral pan distance" },
+        "direction": { "default": "right", "options": ["left", "right", "up", "down"], "description": "Pan direction" }
+      },
+      "layer": {
+        "relative": true,
+        "ease": true,
+        "keys": {
+          "transform/position": [[0, ["=-dx * distance", "=-dy * distance", 0]], ["=duration", [0, 0, 0]]]
+        },
+        "drivers": {
+          "transform/position": [{ "kind": "inertia", "frequency": 2.2, "damping": 0.9 }]
+        }
+      }
+    },
+    {
+      "id": "cameraHandheldShake",
+      "name": "3D Camera Handheld",
+      "category": "Camera",
+      "requires": "camera",
+      "tags": ["camera", "3d", "handheld", "wiggle"],
+      "description": "Subtle organic documentary camera sway across X and Y.",
+      "params": {
+        "amplitude": { "default": 18, "min": 1, "max": 150, "description": "Camera sway amplitude" },
+        "frequency": { "default": 1.1, "min": 0.1, "max": 6.0, "description": "Sway speed" }
+      },
+      "layer": {
+        "drivers": {
+          "transform/position": [{ "kind": "wiggle", "frequency": "=frequency", "amplitude": "=amplitude", "octaves": 2 }]
+        }
+      }
+    },
+    {
+      "id": "cameraRackFocus",
+      "name": "Cinematic Rack Focus",
+      "category": "Camera",
+      "requires": "camera",
+      "tags": ["camera", "3d", "dof", "bokeh"],
+      "description": "Enables shallow depth of field and smoothly racks focus between foreground and background.",
+      "params": {
+        "duration": { "default": 1.5, "min": 0.2, "max": 8.0, "description": "Focus pull duration" },
+        "nearFocus": { "default": 800, "min": 100, "max": 6000, "description": "Starting focus distance" },
+        "farFocus": { "default": 2000, "min": 100, "max": 8000, "description": "Ending focus distance" },
+        "aperture": { "default": 85, "min": 5, "max": 400, "description": "Bokeh aperture blur" }
+      },
+      "layer": {
+        "ease": true,
+        "set": { "cameraOptions/dof": true, "cameraOptions/aperture": "=aperture" },
+        "keys": {
+          "cameraOptions/focusDistance": [[0, "=nearFocus"], ["=duration", "=farFocus"]]
+        }
+      }
+    },
+    {
+      "id": "neonOutlineGlow",
+      "name": "Neon Energy Outline",
+      "category": "Looks",
+      "tags": ["neon", "saber", "energy", "glow", "outline"],
+      "description": "Traces the layer's alpha outline with a glowing animated neon Energy Beam.",
+      "params": {
+        "intensity": { "default": 110, "min": 10, "max": 250, "description": "Glow intensity %" },
+        "coreSize": { "default": 3.5, "min": 0.5, "max": 20, "description": "Core thickness in px" }
+      },
+      "effects": [
+        {
+          "effect": "ec.generate.energybeam",
+          "set": {
+            "preset": 1,
+            "coreType": 2,
+            "glowIntensity": "=intensity",
+            "coreSize": "=coreSize",
+            "compositeMode": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "electricArcOutline",
+      "name": "Electric Arc Outline",
+      "category": "Looks",
+      "tags": ["electric", "lightning", "saber", "energy"],
+      "description": "Crackling high-voltage electric arcs tracing layer contours.",
+      "params": {
+        "intensity": { "default": 120, "min": 10, "max": 250, "description": "Arc intensity %" },
+        "distortion": { "default": 45, "min": 5, "max": 100, "description": "Arc jaggedness" }
+      },
+      "effects": [
+        {
+          "effect": "ec.generate.energybeam",
+          "set": {
+            "preset": 2,
+            "coreType": 2,
+            "glowIntensity": "=intensity",
+            "distortionAmount": "=distortion",
+            "compositeMode": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "metallicLightSweep",
+      "name": "Metallic Title Sheen",
+      "category": "Looks",
+      "tags": ["metallic", "sweep", "trailer", "sheen"],
+      "description": "Sweeps a glossy cinematic light reflection across metallic titles or logos.",
+      "params": {
+        "duration": { "default": 1.4, "min": 0.2, "max": 6.0, "description": "Sweep duration in seconds" },
+        "intensity": { "default": 75, "min": 10, "max": 200, "description": "Sheen brightness" }
+      },
+      "effects": [
+        {
+          "effect": "ec.generate.cclightsweep",
+          "ease": true,
+          "set": { "sweepIntensity": "=intensity", "width": 55, "direction": -30 },
+          "keys": {
+            "center": [[0, [0.05, 0.5]], ["=duration", [0.95, 0.5]]]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reframe360WhipOrbit",
+      "name": "360° Whip Pan & Zoom",
+      "category": "Looks",
+      "tags": ["360", "reframe", "vr", "whip"],
+      "description": "Animates a dramatic 360° Reframe whip pan from wide tiny-planet into a crisp punch-in.",
+      "params": {
+        "duration": { "default": 1.2, "min": 0.2, "max": 6.0, "description": "Whip pan duration in seconds" },
+        "panSweep": { "default": 180, "min": -360, "max": 360, "description": "Pan rotation in degrees" }
+      },
+      "effects": [
+        {
+          "effect": "ec.vr.reframe360",
+          "ease": true,
+          "set": { "chromaticAberration": 8 },
+          "keys": {
+            "pan": [[0, 0], ["=duration", "=panSweep"]],
+            "zoom": [[0, 140], ["=duration", 85]],
+            "lensCurve": [[0, 80], ["=duration", 0]],
+            "motionBlur": [[0, 0], ["=duration * 0.5", 65], ["=duration", 0]]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "cocut-stagemap"
+description = "CoCut StageMap — 3D projection mapping calibration, DLT homography keystone warp, corner pop-out illusions, object surface mapping, beat-reactive ceiling audio visualizers, head-tracked off-axis portals, shadow particle walls, and clock-synced fake windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+cocut-mods = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[[test]]
+name = "stagemap_tests"
+path = "tests/stagemap_tests.rs"

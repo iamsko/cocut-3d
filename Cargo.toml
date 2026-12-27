@@ -1,0 +1,322 @@
+[workspace]
+resolver = "3"
+members = ["motion/*", "crates/*", "studios/*", "apps/cocut-3d"]
+default-members = ["apps/cocut-3d"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[workspace.dependencies]
+# internal: CoCut bridge & codec crates
+cocut-time = { path = "crates/time" }
+cocut-geom = { path = "crates/geom" }
+cocut-color = { path = "crates/color" }
+cocut-bitstream = { path = "crates/bitstream" }
+cocut-isobmff = { path = "crates/isobmff" }
+cocut-matroska = { path = "crates/matroska" }
+cocut-cfb = { path = "crates/cfb" }
+cocut-dng = { path = "crates/dng" }
+cocut-frame = { path = "crates/frame" }
+cocut-media = { path = "crates/media" }
+cocut-codecs = { path = "crates/codecs" }
+cocut-project = { path = "crates/project" }
+cocut-interchange = { path = "crates/interchange" }
+cocut-testkit = { path = "crates/testkit" }
+cocut-mods = { path = "crates/cocut-mods" }
+cocut-hollywood = { path = "crates/cocut-hollywood" }
+
+# internal: 3D & creative studio crates
+cocut-sculpt3d = { path = "studios/sculpt3d" }
+cocut-nodelab = { path = "studios/nodelab" }
+cocut-animate2d = { path = "studios/animate2d" }
+cocut-stagemap = { path = "studios/stagemap" }
+
+# internal: Motion / EffectCraft compositor crates
+effectcraft-time = { path = "motion/time" }
+effectcraft-geom = { path = "motion/geom" }
+effectcraft-color = { path = "motion/color" }
+effectcraft-raster = { path = "motion/raster" }
+effectcraft-path = { path = "motion/path" }
+effectcraft-keyframe = { path = "motion/keyframe" }
+effectcraft-project = { path = "motion/project" }
+effectcraft-text = { path = "motion/text" }
+effectcraft-effects = { path = "motion/effects" }
+effectcraft-track = { path = "motion/track" }
+effectcraft-segment = { path = "motion/segment" }
+effectcraft-sam2 = { path = "motion/sam2" }
+effectcraft-model = { path = "motion/model" }
+effectcraft-render = { path = "motion/render" }
+effectcraft-gpu = { path = "motion/gpu" }
+effectcraft-media = { path = "motion/media" }
+effectcraft-export = { path = "motion/export" }
+effectcraft-expr = { path = "motion/expr" }
+effectcraft-lottie = { path = "motion/lottie" }
+effectcraft-interchange = { path = "motion/interchange" }
+effectcraft-pdf = { path = "motion/pdf" }
+effectcraft-psd = { path = "motion/psd" }
+effectcraft-aep = { path = "motion/aep" }
+effectcraft-svg = { path = "motion/svg" }
+effectcraft-engine = { path = "motion/engine" }
+effectcraft-host = { path = "motion/host" }
+effectcraft-ui-egui = { path = "motion/ui-egui" }
+effectcraft-automation = { path = "motion/automation" }
+effectcraft-script = { path = "motion/script" }
+effectcraft-plugin = { path = "motion/plugin" }
+effectcraft-helper-host = { path = "motion/helper-host" }
+
+# Bridge EffectCraft's filmcraft-* deps onto CoCut's local crates
+filmcraft-codecs = { package = "cocut-codecs", path = "crates/codecs" }
+filmcraft-media = { package = "cocut-media", path = "crates/media" }
+filmcraft-frame = { package = "cocut-frame", path = "crates/frame" }
+filmcraft-color = { package = "cocut-color", path = "crates/color" }
+filmcraft-time = { package = "cocut-time", path = "crates/time" }
+filmcraft-interchange = { package = "cocut-interchange", path = "crates/interchange" }
+filmcraft-project = { package = "cocut-project", path = "crates/project" }
+filmcraft-geom = { package = "cocut-geom", path = "crates/geom" }
+
+# foundation
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+url = "2.5.8"
+log = "0.4"
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+rayon = "1"
+exr = { version = "1.74", default-features = false, features = ["rayon"] }
+proptest = "1"
+roxmltree = "0.21"
+
+# craft-libs (pinned rev)
+craft-aaf = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-aep = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-audio = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", default-features = false, features = ["aac-decode", "aac-encode", "rayon", "ac3-decode", "mpa-decode", "mp3-decode", "decode-native", "symphonia", "alac-decode", "opus-decode", "opus-encode", "flac-decode", "flac-encode", "mp3-encode"] }
+craft-automation = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-cfb = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-cms = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-codepage = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-color = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-color-transform = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-control = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-doc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-docpath = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-dpx = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-ecproj-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-exr = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-frame = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-gif = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-hdr = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-host = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-jsonrpc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-lottie = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-media = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", default-features = false, features = ["isobmff", "matroska"] }
+craft-media-source = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-mesh = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", default-features = false, features = ["stl", "obj", "gltf", "fbx"] }
+craft-mime = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", version = "=0.1.0", default-features = false, features = ["read"] }
+craft-prproj = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-ps = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", default-features = false, features = ["read"] }
+craft-psd = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-raw = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", default-features = false }
+craft-sniff = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-svg = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-texture = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", default-features = false }
+craft-tga = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-tiff = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-tiff-ycbcr = { package = "craft-tiff", version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-time = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-timeline = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-ui = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", features = ["ui"] }
+craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8", features = ["h264-decode", "h264-encode", "hevc-decode", "hevc-encode", "vp9-decode", "vp9-encode", "av1", "vp8-decode", "mpeg2", "apv", "prores", "dnx", "threads"] }
+craft-webp = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-window = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+craft-y4m = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+
+# ui
+egui = { version = "0.37", features = ["default_fonts", "monochrome_emoji_fonts"] }
+egui_extras = { version = "0.37", default-features = false }
+eframe = { version = "0.37", default-features = false }
+egui_kittest = "0.37"
+
+# third-party crates needed by Motion
+boa_engine = { version = "0.22", default-features = false }
+bytemuck = "1"
+gif = "0.14"
+half = "2.7"
+harfrust = { version = "0.12", default-features = false, features = ["std"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+kurbo = { version = "0.13", features = ["serde"] }
+memory-stats = "1.2"
+pollster = "1"
+same-file = "1.0"
+skrifa = { version = "0.44", default-features = false, features = ["std"] }
+sys-locale = "0.3"
+tempfile = "3.27"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+wasmi = { version = "2", default-features = false, features = ["std", "validate", "wat", "deterministic", "portable-dispatch"] }
+web-time = "1"
+wgpu = { version = "30.0.1", features = ["fragile-send-sync-non-atomic-wasm"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package.cocut-dng]
+opt-level = 3
+
+[profile.dev.package.craft-audio]
+opt-level = 3
+
+[profile.dev.package.craft-video]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+debug = 0
+strip = "symbols"
+lto = "thin"
+codegen-units = 1
+
+[profile.fast-release]
+inherits = "release"
+debug = 0
+strip = "symbols"
+lto = false
+codegen-units = 16
+incremental = true
+
+# Project Featherweight: shrink shipped binaries with opt-level = "z" while keeping pixel, codec,
+# and DSP hot-path crates at full opt-level = 3 performance.
+[profile.featherweight]
+inherits = "release"
+opt-level = "z"
+debug = 0
+strip = "symbols"
+lto = "thin"
+codegen-units = 4
+incremental = false
+
+[profile.featherweight.package.cocut-codecs]
+opt-level = 3
+[profile.featherweight.package.cocut-color]
+opt-level = 3
+[profile.featherweight.package.cocut-hollywood]
+opt-level = 3
+[profile.featherweight.package.effectcraft-render]
+opt-level = 3
+[profile.featherweight.package.effectcraft-raster]
+opt-level = 3
+[profile.featherweight.package.craft-video]
+opt-level = 3
+[profile.featherweight.package.craft-audio]
+opt-level = 3
+[profile.featherweight.package.tiny-skia]
+opt-level = 3
+
+[profile.fast]
+inherits = "dev"
+opt-level = 0
+debug = false
+incremental = true
+
+[profile.fast.package.cocut-codecs]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.cocut-color]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.cocut-frame]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.cocut-media]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.cocut-time]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.cocut-geom]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.cocut-bitstream]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-render]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-raster]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-effects]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-gpu]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-color]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-geom]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-path]
+opt-level = 2
+debug-assertions = false
+[profile.fast.package.effectcraft-engine]
+opt-level = 1
+debug-assertions = false
+[profile.fast.package.effectcraft-ui-egui]
+opt-level = 1
+debug-assertions = false
+
+# Keep the complete egui family and native event bridge on reviewed fork commits.
+[patch.crates-io]
+# BEGIN port-kit framework overrides
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+vello_common = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "98f178f25fc331ed06c91f17f8c5dab3624b22d8" }
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "327a96f97134fe6b677b902a02534d4583043c4c" }
+winit = { git = "https://github.com/storytold/winit.git", rev = "60d49bec0ab21a0f085dd0f89587771d42fdeda4" }
+# END port-kit framework overrides

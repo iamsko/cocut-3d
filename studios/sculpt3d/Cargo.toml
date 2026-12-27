@@ -1,0 +1,22 @@
+[package]
+name = "cocut-sculpt3d"
+description = "CoCut Studio 3D: ultra-lightweight 3D modeling, BVH clay sculpting, PBR studio lighting, and keyframe animation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cocut-mods = { workspace = true }
+egui = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[[test]]
+name = "sculpt3d_tests"
+path = "tests/sculpt3d_tests.rs"

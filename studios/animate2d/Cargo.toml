@@ -1,0 +1,16 @@
+[package]
+name = "cocut-animate2d"
+description = "CoCut Animate 2D — 2D cel animation, skeletal IK rigging, mesh skinning, auto lip-sync, and state machine studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+egui = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

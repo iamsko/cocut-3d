@@ -1,0 +1,32 @@
+[package]
+name = "cocut-3d"
+description = "CoCut 3D — Standalone Motion Compositor, 3D VFX Lab, Sculpt, NodeLab Shaders, Animate 2D & StageMap 3D"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "CoCut-3D"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+effectcraft-ui-egui = { workspace = true }
+effectcraft-engine = { workspace = true }
+effectcraft-host = { workspace = true }
+effectcraft-automation = { workspace = true }
+cocut-hollywood = { workspace = true }
+cocut-mods = { workspace = true }
+cocut-sculpt3d = { workspace = true }
+cocut-nodelab = { workspace = true }
+cocut-animate2d = { workspace = true }
+cocut-stagemap = { workspace = true }
+egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard", "wayland", "x11"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+chrono = { workspace = true }
